@@ -1,0 +1,241 @@
+/* --- Zmienne i Reset --- */
+:root {
+    --black: #1a1a1a;
+    --gray: #6b6b6b;
+    --light-bg: #f7f7f7;
+    --white: #ffffff;
+    --copper: #9A4321;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body, html {
+    font-family: 'Inter', sans-serif;
+    color: var(--black);
+    scroll-behavior: smooth;
+    line-height: 1.6;
+    overflow-x: hidden;
+    scroll-snap-type: y mandatory;
+}
+
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+button { font-family: inherit; border: none; cursor: pointer; background: transparent; }
+
+/* =========================================
+   BAZA: MOBILE FIRST (Domyślnie telefony)
+   ========================================= */
+
+/* --- Nawigacja górna --- */
+header {
+    position: fixed; top: 0; width: 100%;
+    background: var(--white);
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 5%; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-group {
+    display: flex; align-items: center; gap: 15px;
+    font-size: 26px; font-weight: 500; color: var(--black);
+}
+
+.logo-image { width: 32px; height: 32px; object-fit: contain; }
+
+.nav-links {
+    position: fixed; top: 70px; right: -100%; width: 100%; height: calc(100vh - 70px);
+    background: var(--white); display: flex; flex-direction: column; justify-content: center; align-items: center;
+    transition: 0.4s ease; border-top: 1px solid #eaeaea; gap: 30px;
+}
+
+.nav-links.active { right: 0; }
+
+.nav-links a {
+    font-weight: 500; font-size: 13px; color: var(--black);
+    text-transform: uppercase; letter-spacing: 2px;
+}
+
+.nav-links a:hover { color: var(--gray); }
+
+.dot { display: block; width: 8px; height: 8px; border: 1px solid var(--black); border-radius: 50%; transition: 0.3s; }
+.dot:hover, .dot.active { background: var(--black); }
+
+.phone-link { 
+    color: var(--copper) !important; 
+    border-bottom: 2px solid var(--copper);
+    padding-bottom: 2px;
+    margin-left: 0; 
+}
+
+.hamburger { display: flex; flex-direction: column; gap: 5px; z-index: 1001; }
+.hamburger span { width: 25px; height: 2px; background: var(--black); transition: 0.3s; }
+
+.side-nav { display: none; }
+
+/* --- Sekcje Ogólne --- */
+.fullscreen-section { 
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    padding: 100px 5% 50px 5%;
+    scroll-snap-align: start;
+}
+.bg-light { background-color: var(--white); }
+
+/* --- Sekcja 1: Hero --- */
+#hero { background-color: var(--light-bg); text-align: center; }
+.hero-content { max-width: 900px; }
+.hero-content h1 { 
+    font-size: 36px; 
+    font-weight: 500; line-height: 1.1; 
+    margin-bottom: 30px; letter-spacing: -2px;
+}
+.italic { font-family: 'Noto Serif', serif; font-style: italic; font-weight: 400; letter-spacing: 2px; }
+.hero-content p { font-size: 20px; color: var(--gray); margin-bottom: 15px; font-weight: 300;}
+.hero-content .location { margin-bottom: 50px; font-size: 14px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--black);}
+
+.btn {
+    display: inline-block; padding: 16px 45px; color: var(--black);
+    border: 1px solid var(--black); border-radius: 40px;
+    font-weight: 500; font-size: 14px; letter-spacing: 2px; text-transform: uppercase;
+    transition: 0.3s ease;
+}
+.btn:hover { background: var(--black); color: var(--white); }
+
+/* --- Sekcja 2: Realizacje --- */
+.portfolio-container { width: 100%; max-width: 1200px; }
+
+/* TUTAJ ZMIANA: Na telefonie przyciski są POD napisem z małym odstępem (gap: 10px) */
+.portfolio-header { 
+    display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 30px; 
+}
+.portfolio-header h2 { font-size: 32px; letter-spacing: -1px; }
+
+.project-controls { display: flex; align-items: center; gap: 15px; font-size: 16px; font-weight: 500;}
+#projectCounter { min-width: 35px; text-align: center; }
+.top-arrow-btn { 
+    font-size: 14px; color: var(--gray); width: 38px; height: 38px; 
+    border: 1px solid #ddd; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; 
+}
+.top-arrow-btn:hover { border-color: var(--black); color: var(--black); transform: scale(1.05); }
+
+.portfolio-content { display: flex; flex-direction: column; gap: 30px; align-items: flex-start; }
+
+.image-area { width: 100%; position: relative; background: #eee; }
+.image-area img { 
+    width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; 
+    display: block; cursor: pointer; transition: opacity 0.3s;
+}
+
+.photo-arrow { 
+    position: absolute; top: 50%; transform: translateY(-50%); 
+    color: var(--black); font-size: 20px; width: 50px; height: 50px;
+    background: rgba(255, 255, 255, 0.9); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s ease; opacity: 1; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.image-area:hover .photo-arrow { opacity: 1; }
+.photo-arrow:hover { background: var(--white); transform: translateY(-50%) scale(1.1); }
+.photo-arrow.left { left: 20px; }
+.photo-arrow.right { right: 20px; }
+
+.text-area { width: 100%; padding-top: 10px;}
+.text-area h3 { margin-bottom: 15px; font-size: 28px; letter-spacing: -1px; }
+.text-area p { font-size: 16px; color: var(--gray); line-height: 1.8; }
+
+/* --- Sekcja 3: Usługi (SEO) --- */
+.bg-white { background-color: var(--white); }
+
+.services-container { 
+    width: 100%; max-width: 1200px; 
+    display: flex; flex-direction: column; justify-content: center;
+}
+.services-container h2 { margin-bottom: 40px; font-size: 32px; letter-spacing: -1px; }
+
+.services-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
+
+.service-item { border-top: 1px solid #eaeaea; padding-top: 20px; }
+.service-item h4 { margin-bottom: 15px; font-size: 14px; color: var(--black); text-transform: uppercase; letter-spacing: 2px; font-weight: 500;}
+.service-item p { font-size: 16px; color: var(--gray); line-height: 1.8; }
+
+/* --- Sekcja 4: Kontakt --- */
+.contact-section { 
+    display: flex; flex-direction: column; justify-content: space-between;
+    background-color: var(--light-bg); padding-bottom: 0;
+}
+
+.contact-container { 
+    text-align: center; width: 100%; max-width: 1000px; 
+    flex: 1; display: flex; flex-direction: column; justify-content: center;
+}
+.contact-container h2 { margin-bottom: 60px; font-size: 32px; letter-spacing: -1px; }
+
+.contact-grid { display: grid; grid-template-columns: 1fr; gap: 30px; }
+.contact-item h4 { margin-bottom: 10px; font-size: 13px; color: var(--gray); text-transform: uppercase; letter-spacing: 2px; font-weight: 500;}
+.contact-item p { font-size: 18px; }
+
+.phone-link-large { color: var(--copper) !important; font-weight: 600; font-size: 22px;}
+
+footer { 
+    width: 100%; text-align: center; padding: 30px; 
+    color: var(--gray); font-size: 13px; font-weight: 500;
+    margin-top: 60px; border-top: 1px solid #eaeaea;
+}
+
+/* --- Modal (Pełny ekran) --- */
+.modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: var(--white); }
+.modal-image-container { width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; padding: 40px; }
+.modal-content { max-width: 95%; max-height: 90vh; object-fit: contain; }
+.close-modal { position: absolute; top: 20px; right: 40px; color: var(--black); font-size: 50px; font-weight: 300; cursor: pointer; z-index: 2001; }
+.modal-arrow { position: absolute; top: 50%; transform: translateY(-50%); color: var(--black); font-size: 40px; width: 60px; height: 60px; background: #f0f0f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 2001; opacity: 0.5; transition: 0.3s;}
+.modal-arrow:hover { opacity: 1; background: #e0e0e0; }
+.modal-arrow.left { left: 10px; }
+.modal-arrow.right { right: 10px; }
+
+
+/* =========================================
+   TABLETY I MAŁE LAPTOPY (min-width: 768px)
+   ========================================= */
+@media (min-width: 768px) {
+    .header-container { padding: 25px 2%; }
+    
+    .hamburger { display: none; }
+    .nav-links {
+        position: static; flex-direction: row; height: auto; width: auto;
+        border: none; right: 0; background: transparent; gap: 40px;
+    }
+    .phone-link { margin-left: 20px; }
+    
+    .side-nav { display: flex; position: fixed; right: 30px; top: 50%; transform: translateY(-50%); flex-direction: column; gap: 15px; z-index: 100; }
+    
+    .hero-content h1 { font-size: 48px; }
+    
+    /* TUTAJ ZMIANA: Na większych ekranach ustawiamy w jednym rzędzie i rozsuwamy */
+    .portfolio-header { flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 40px; gap: 0; }
+    
+    .contact-grid { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    
+    .modal-arrow.left { left: 30px; }
+    .modal-arrow.right { right: 30px; }
+
+    .services-grid { grid-template-columns: repeat(3, 1fr); gap: 60px; }
+}
+
+/* =========================================
+   DUŻE EKRANY / DESKTOP (min-width: 1024px)
+   ========================================= */
+@media (min-width: 1024px) {
+    .hero-content h1 { font-size: 64px; }
+    
+    .portfolio-content { flex-direction: row; gap: 60px; align-items: flex-start; }
+    .image-area { flex: 2; width: auto; }
+    .photo-arrow { opacity: 0; }
+    .text-area { flex: 1; padding-top: 10px; }
+}
